@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adithyan KS | Portfolio</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #060b18;
+      --card-dark: rgba(255, 255, 255, 0.06);
+      --blue-accent: #4dabff;
+      --blue-bright: #7cccff;
+      --text-light: #d9eaff;
+      --white: #ffffff;
+      font-family: "Poppins", sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      overflow-x: hidden;
+    }
+
+    /* Sidebar Nav */
+    nav {
+      position: fixed;
+      height: 100vh;
+      width: 230px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      padding: 2rem 1rem;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      z-index: 999;
+    }
+
+    nav h1 {
+      font-size: 1.65rem;
+      text-align: center;
+      font-weight: 700;
+      color: var(--blue-bright);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    nav ul li a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.05rem;
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      transition: 0.3s;
+      display: block;
+    }
+
+    nav ul li a:hover {
+      background: var(--blue-accent);
+      color: var(--bg-dark);
+      transform: translateX(6px);
+    }
+
+    .content {
+      margin-left: 250px;
+      padding: 3rem 2rem;
+    }
+
+    /* HERO */
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header h2 {
+      opacity: 0.7;
+      margin-bottom: 0.2rem;
+      font-size: 1.2rem;
+    }
+
+    header h1 {
+      font-size: 3.4rem;
+      font-weight: 700;
+      color: var(--blue-bright);
+    }
+
+    header p {
+      max-width: 650px;
+      margin-top: 1rem;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+      font-size: 1.15rem;
+      opacity: 0.9;
+    }
+
+    .cta {
+      text-decoration: none;
+      background: var(--blue-accent);
+      color: var(--bg-dark);
+      padding: 1rem 1.8rem;
+      font-weight: 700;
+      border-radius: 10px;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .cta:hover {
+      background: var(--white);
+      transform: scale(1.05);
+    }
+
+    /* SECTION TITLES */
+    section h2 {
+      text-align: center;
+      font-size: 2.3rem;
+      margin-top: 4rem;
+      margin-bottom: 2rem;
+      color: var(--blue-bright);
+    }
+
+    /* ABOUT */
+    .about p {
+      max-width: 850px;
+      margin: auto;
+      font-size: 1.1rem;
+      opacity: 0.85;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    /* SKILLS */
+    .skills {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      justify-content: center;
+    }
+
+    .skill {
+      background: var(--card-dark);
+      padding: 0.9rem 1.7rem;
+      border-radius: 14px;
+      font-weight: 600;
+      color: var(--blue-bright);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.3s;
+    }
+
+    .skill:hover {
+      background: var(--blue-accent);
+      color: var(--bg-dark);
+      transform: scale(1.06);
+    }
+
+    /* PROJECTS */
+    .projects {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: var(--card-dark);
+      padding: 1.8rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: 0.35s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .project-card h3 {
+      color: var(--white);
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-card p {
+      opacity: 0.8;
+      line-height: 1.6;
+      margin-bottom: 1.1rem;
+    }
+
+    .project-card a {
+      color: var(--blue-bright);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .project-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* CONTACT */
+    #contact p {
+      text-align: center;
+      margin-bottom: 0.7rem;
+      font-size: 1.15rem;
+    }
+
+    #contact a {
+      color: var(--blue-accent);
+      text-decoration: none;
+    }
+
+    #contact a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      opacity: 0.6;
+      margin-top: 3rem;
+      font-size: 0.95rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 1rem;
+      }
+
+      nav ul {
+        flex-direction: row;
+        gap: 0.6rem;
+      }
+
+      .content {
+        margin-left: 0;
+      }
+
+      header h1 {
+        font-size: 2.6rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h1>Adithyan KS</h1>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="content">
+
+    <!-- HERO -->
+    <header>
+      <h2>Hello, I'm</h2>
+      <h1>Adithyan KS</h1>
+      <p>Integrated MCA student at Amrita Vishwa Vidyapeetham, exploring AI, Machine Learning, and Cybersecurity. I enjoy building real-world tech that actually solves problems.</p>
+      <a class="cta" href="#projects">View My Work</a>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <h2>About Me</h2>
+      <p>I’m a developer who enjoys mixing creativity with logic. I’ve built web apps, backend systems, and beginner-level AI projects. Outside coding, I’m usually learning something new or improving my existing projects.</p>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="skill">Python</div>
+        <div class="skill">C / C++</div>
+        <div class="skill">HTML & CSS</div>
+        <div class="skill">Django</div>
+        <div class="skill">SQL</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Machine Learning</div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <div class="projects">
+        <div class="project-card">
+          <h3>Online Voting System</h3>
+          <p>Full-stack project using Java, Python, and HTML/CSS to create a secure voting system with authentication and real-time results.</p>
+          <a href="#">View Project →</a>
+        </div>
+
+        <div class="project-card">
+          <h3>Keltron Internship Work</h3>
+          <p>Created and optimized Django REST components improving backend performance by nearly 25% through better DB access patterns.</p>
+          <a href="#">View Details →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:adithyanksubhash@gmail.com">adithyanksubhash@gmail.com</a></p>
+      <p>Phone: <a href="tel:+918129484207">+91 81294 84207</a></p>
+      <p>
+        <a href="https://github.com/adhi233" target="_blank">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/adithyan-subhash-0355322aa/" target="_blank">LinkedIn</a>
+      </p>
+    </section>
+
+    <footer>
+      © 2025 Adithyan KS | Built with passion
+    </footer>
+
+  </div>
+
+</body>
+</html>
